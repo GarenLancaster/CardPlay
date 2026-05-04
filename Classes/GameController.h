@@ -3,6 +3,11 @@
 
 #include "cocos2d.h"
 #include "GameModel.h"
+#include "GameConfig.h"
+#include "GameView.h"
+#include <unordered_map>
+#include <stack>
+#include <memory>
 
 using namespace cocos2d;
 
@@ -12,18 +17,14 @@ public:
     GameController(Scene* scene);
     ~GameController();
 
-    // 初始化界面与卡牌
+    // 初始化游戏
     void init();
 
     // 回退上一步
     void undoLast();
 
 private:
-    // 辅助函数
-    void setupGameUI();
-    void setupCards();
-    Node* createCardNode(const CardData& data, const Vec2& pos);
-    void bindCardTouch(Node* node, int cardId);
+    // 游戏逻辑
     void onCardClicked(int cardId);
 
     CardSnapshot captureSnapshot() const;
@@ -35,9 +36,7 @@ private:
     void refreshHandZOrder();
 
 private:
-    Scene* _scene;
-    float _cardWidth;
-    float _cardHeight;
+    std::unique_ptr<GameView> _view;
 
     std::map<int, CardRecord> _cards; // 卡牌ID -> 记录
     std::unordered_map<Node*, int> _nodeToCardId;

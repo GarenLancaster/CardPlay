@@ -11,7 +11,7 @@ using namespace cocos2d;
 struct CardData {
     int id;    // ΨһID
     int rank;  // 1..13
-    char suit;  // 'C','D','H','S'
+    char suit; // 'C','D','H','S'
 };
 
 struct CardRecord {

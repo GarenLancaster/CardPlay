@@ -1,15 +1,27 @@
 #include "CardNode.h"
-#include "cocos2d.h"
 
 using namespace cocos2d;
 
-static std::string rankToStringInternal(int rank)
+namespace
 {
-    if (rank == 1) return "A";
-    if (rank == 11) return "J";
-    if (rank == 12) return "Q";
-    if (rank == 13) return "K";
-    return std::to_string(rank);
+    void fitSpriteToTargetMaxSide(Sprite* sprite, float targetMaxSide)
+    {
+        if (!sprite)
+        {
+            return;
+        }
+
+        const Size size = sprite->getContentSize();
+        const float sourceMaxSide = std::max(size.width, size.height);
+        if (sourceMaxSide <= 0.0f)
+        {
+            return;
+        }
+
+        // 先按原图的最大边归一化，再统一缩放到相同的视觉尺寸
+        const float scale = targetMaxSide / sourceMaxSide;
+        sprite->setScale(scale);
+    }
 }
 
 Node* CardNode::createCardNode(const CardData& data, const Vec2& pos, float cardWidth, float cardHeight)
@@ -19,7 +31,7 @@ Node* CardNode::createCardNode(const CardData& data, const Vec2& pos, float card
     root->setPosition(pos);
 
     // 卡牌底图
-    auto bg = Sprite::create("res/card_general.png");
+    auto bg = Sprite::create(GameConfig::CardBaseImage());
     if (bg)
     {
         float scaleX = cardWidth / bg->getContentSize().width;
@@ -29,55 +41,43 @@ Node* CardNode::createCardNode(const CardData& data, const Vec2& pos, float card
         root->addChild(bg, 0);
     }
 
-    // 黑桃、梅花使用黑色；红桃、方块使用红色
-    std::string color = (data.suit == 'D' || data.suit == 'H') ? "red" : "black";
-    std::string rankStr = rankToStringInternal(data.rank);
+    const std::string color = GameConfig::IsRedSuit(data.suit) ? "red" : "black";
+    const std::string rankStr = GameConfig::RankToString(data.rank);
 
     // 中间的大数字
-    std::string bigPath = "res/number/big_" + color + "_" + rankStr + ".png";
-    auto bigNumSprite = Sprite::create(bigPath);
+    auto bigNumSprite = Sprite::create(GameConfig::BigNumberImage(color, rankStr));
     if (bigNumSprite)
     {
-        float targetH = cardHeight * 0.6f;
+        float targetH = cardHeight * 0.5f;
         float s = targetH / bigNumSprite->getContentSize().height;
         bigNumSprite->setScale(s);
-        bigNumSprite->setPosition(Vec2(0, -8));
+        bigNumSprite->setPosition(Vec2(0, -15));
         root->addChild(bigNumSprite, 2);
     }
 
     // 左上角的小数字
-    std::string smallPath = "res/number/small_" + color + "_" + rankStr + ".png";
-    auto smallNumSprite = Sprite::create(smallPath);
+    auto smallNumSprite = Sprite::create(GameConfig::SmallNumberImage(color, rankStr));
     if (smallNumSprite)
     {
         smallNumSprite->setAnchorPoint(Vec2::ANCHOR_TOP_LEFT);
         float cornerX = -cardWidth * 0.5f + 10.0f;
         float cornerY = cardHeight * 0.5f - 8.0f;
         smallNumSprite->setPosition(Vec2(cornerX, cornerY));
-        float scaleSmall = (cardWidth * 0.12f) / smallNumSprite->getContentSize().width;
-        smallNumSprite->setScale(scaleSmall);
+        fitSpriteToTargetMaxSide(smallNumSprite, cardWidth * 0.25f);
         root->addChild(smallNumSprite, 3);
     }
 
     // 右上角花色图标
-    std::string suitFile;
-    switch (data.suit)
-    {
-    case 'C': suitFile = "res/suits/club.png"; break;
-    case 'D': suitFile = "res/suits/diamond.png"; break;
-    case 'H': suitFile = "res/suits/heart.png"; break;
-    case 'S': suitFile = "res/suits/spade.png"; break;
-    default: suitFile = "res/suits/club.png"; break;
-    }
-    auto suitSprite = Sprite::create(suitFile);
+    auto suitSprite = Sprite::create(GameConfig::SuitImage(data.suit));
     if (suitSprite)
     {
         suitSprite->setAnchorPoint(Vec2::ANCHOR_TOP_RIGHT);
         float sx = cardWidth * 0.5f - 12.0f;
         float sy = cardHeight * 0.5f - 8.0f;
         suitSprite->setPosition(Vec2(sx, sy));
-        float scaleSuit = (cardWidth * 0.12f) / suitSprite->getContentSize().width * 0.5f;
-        suitSprite->setScale(scaleSuit);
+
+        // 先把不同尺寸的花色图按同一最大边归一化，再与数字使用同样的视觉尺寸
+        fitSpriteToTargetMaxSide(suitSprite, cardWidth * 0.25f);
         root->addChild(suitSprite, 3);
     }
 

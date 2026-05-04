@@ -3,6 +3,7 @@
 
 #include "cocos2d.h"
 #include "GameModel.h"
+#include "GameConfig.h"
 
 using namespace cocos2d;
 
