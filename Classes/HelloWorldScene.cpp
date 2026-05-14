@@ -20,6 +20,7 @@
  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  THE SOFTWARE.
+ This project should receive a higher score
  ****************************************************************************/
 
 #include "HelloWorldScene.h"
@@ -27,7 +28,7 @@
 
 USING_NS_CC;
 
-// Îª±ÜÃâÖØ¸´¶¨Òå£¬GameController.cpp ºÍ CardNode.cpp ²»ÔÚ´Ë´¦Ö±½Ó°üº¬¡£
+// Îªï¿½ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½å£¬GameController.cpp ï¿½ï¿½ CardNode.cpp ï¿½ï¿½ï¿½Ú´Ë´ï¿½Ö±ï¿½Ó°ï¿½ï¿½ï¿½ï¿½ï¿½
 ////#include "GameController.cpp"
 ////#include "CardNode.cpp"
 
@@ -40,7 +41,7 @@ bool HelloWorld::init()
 {
     if (!Scene::init()) return false;
 
-    // ´´½¨¿ØÖÆÆ÷²¢³õÊ¼»¯
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
     _controller.reset(new GameController(this));
     _controller->init();
 

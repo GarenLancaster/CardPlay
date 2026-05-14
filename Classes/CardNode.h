@@ -10,7 +10,7 @@ using namespace cocos2d;
 class CardNode
 {
 public:
-    // ¸ù¾Ý¿¨ÅÆÊý¾Ý´´½¨¿ÉÊÓ»¯½Úµã£¨´Ó res Ä¿Â¼¼ÓÔØÍ¼Æ¬£©
+    // ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó»ï¿½ï¿½Úµã£¨ï¿½ï¿½ res Ä¿Â¼ï¿½ï¿½ï¿½ï¿½Í¼Æ¬ï¿½ï¿½
     static Node* createCardNode(const CardData& data, const Vec2& pos, float cardWidth, float cardHeight);
 };
 
